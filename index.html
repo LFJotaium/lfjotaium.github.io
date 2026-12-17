@@ -1,16 +1,918 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-    <script type="text/javascript">
-        window.onload = function() {
-            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
-            if (/android/i.test(userAgent)) {
-                window.location.href = "https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en&pli=1";
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoona — اكتشف ما حولك</title>
+    <meta name="description" content="الأنشطة التجارية والعروض المحلية، كلها في مكان واحد.">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:title" content="Hoona — اكتشف ما حولك">
+    <meta property="og:description" content="الأنشطة التجارية والعروض المحلية، كلها في مكان واحد.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-black: #000000;
+            --bg-surface: #0a0a0a;
+            --bg-card: #121212;
+            --gold: #F7C600;
+            --gold-bright: #FFD426;
+            --gold-dim: rgba(247, 198, 0, 0.14);
+            --gold-border: rgba(247, 198, 0, 0.28);
+            --olive-dome: rgba(58, 46, 4, 0.65);
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1AA;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --radius-lg: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-black);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html[dir="ltr"] body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Signature Hoona Background */
+        .bg-art {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Top-right solid gold arc matching app promos */
+        .gold-corner-arc {
+            position: absolute;
+            top: -150px;
+            right: -130px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 110px rgba(247, 198, 0, 0.28);
+        }
+
+        /* Signature dark olive-gold dome glow behind showcase */
+        .olive-dome-glow {
+            position: absolute;
+            bottom: -240px;
+            left: -120px;
+            width: 780px;
+            height: 780px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--olive-dome) 0%, rgba(36, 28, 3, 0.35) 52%, transparent 74%);
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(0, 0, 0, 0.72);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            color: var(--gold);
+        }
+
+        .brand-dash {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 3px;
+        }
+
+        .brand-dash span:first-child,
+        .brand-dash span:last-child {
+            width: 12px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .brand-dash span:nth-child(2) {
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--gold-border);
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: #000000;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(247, 198, 0, 0.35);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 56px;
+            padding: 64px 0 84px;
+            min-height: calc(100vh - 76px);
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 6.2vw, 78px);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .accent {
+            display: block;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(17px, 2vw, 20px);
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 34px;
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 28px;
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            flex: 1 1 210px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gold);
+            color: #000000;
+            text-decoration: none;
+            padding: 16px 26px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: 0 12px 32px rgba(247, 198, 0, 0.26);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-primary::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::after {
+            left: 140%;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(247, 198, 0, 0.4);
+        }
+
+        .btn-secondary {
+            flex: 1 1 160px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 16px 22px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold-border);
+        }
+
+        .store-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .store-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #0d0d0d;
+            border: 1px solid var(--border-subtle);
+            color: #d4d4d8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .store-chip:hover {
+            border-color: var(--gold-border);
+            color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        .store-chip svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Animated 3D Phone Preview Using Actual Hoona Screenshots */
+        .showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .phone-stage {
+            position: relative;
+            perspective: 1200px;
+        }
+
+        .phone-glow {
+            position: absolute;
+            inset: 10% 4%;
+            background: radial-gradient(circle, rgba(247, 198, 0, 0.26) 0%, rgba(58, 46, 4, 0.22) 55%, transparent 75%);
+            filter: blur(34px);
+            z-index: 0;
+        }
+
+        .phone-frame {
+            position: relative;
+            z-index: 1;
+            width: 312px;
+            height: 644px;
+            background: #050505;
+            border-radius: 46px;
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.92),
+                0 0 0 1px rgba(247, 198, 0, 0.25),
+                inset 0 0 16px rgba(255, 255, 255, 0.06);
+            transform: rotateY(-8deg) rotateX(3deg);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        html[dir="ltr"] .phone-frame {
+            transform: rotateY(8deg) rotateX(3deg);
+        }
+
+        .phone-frame:hover {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-5px);
+        }
+
+        .phone-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 37px;
+            background: #000000;
+            overflow: hidden;
+        }
+
+        .screen-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.42s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .screen-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .screen-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Screen Switcher Tabs */
+        .screen-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #0d0d0d;
+            border: 1px solid var(--border-subtle);
+            padding: 5px;
+            border-radius: 999px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: var(--gold);
+            color: #000000;
+            font-weight: 800;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 64px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 44px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .section-sub {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .bento-card {
+            background: #0d0d0d;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-border);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .bento-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .bento-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        /* Merchant Banner */
+        .merchant-banner {
+            margin: 24px 0 72px;
+            background:
+                radial-gradient(circle at top left, rgba(247, 198, 0, 0.14), transparent 55%),
+                #0c0c0c;
+            border: 1px solid var(--gold-border);
+            border-radius: 28px;
+            padding: 40px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .merchant-copy h3 {
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .merchant-copy h3 span {
+            color: var(--gold);
+        }
+
+        .merchant-copy p {
+            color: var(--text-secondary);
+            max-width: 560px;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 28px 0 40px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 42px 0 64px;
+                gap: 44px;
             }
-        };
-    </script>
+            .hero-copy {
+                align-items: center;
+            }
+            .store-badges, .cta-group {
+                justify-content: center;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .gold-corner-arc {
+                width: 230px;
+                height: 230px;
+                top: -105px;
+                right: -95px;
+            }
+            .phone-frame {
+                transform: none !important;
+                width: 292px;
+                height: 604px;
+            }
+            .merchant-banner {
+                padding: 28px 22px;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h2 style="text-align:center; font-family: sans-serif; margin-top: 50px;">Redirecting...</h2>
+
+    <div class="bg-art" aria-hidden="true">
+        <div class="gold-corner-arc"></div>
+        <div class="olive-dome-glow"></div>
+    </div>
+
+    <header>
+        <div class="nav-inner">
+            <a href="/" class="brand" aria-label="Hoona Home">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="10" height="40" rx="5" stroke="#F7C600" stroke-width="2.6"/>
+                    <rect x="34" y="4" width="10" height="40" rx="5" stroke="#F7C600" stroke-width="2.6"/>
+                    <rect x="18" y="13" width="12" height="8" rx="4" stroke="#F7C600" stroke-width="2.6"/>
+                    <circle cx="24" cy="30" r="4.5" stroke="#F7C600" stroke-width="2.6"/>
+                </svg>
+                <div class="brand-wordmark">
+                    <span class="brand-name">HOONA</span>
+                    <div class="brand-dash"><span></span><span></span><span></span></div>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="lang-btn" type="button">EN</button>
+                <a href="coming-soon.html?from=app" class="nav-cta" data-ar="افتح التطبيق" data-en="Open App">افتح التطبيق</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="pill">
+                    <span class="pill-dot"></span>
+                    <span data-ar="الإطلاق الرسمي قريباً" data-en="Official Launch Coming Soon">الإطلاق الرسمي قريباً</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span data-ar="اكتشف" data-en="Discover">اكتشف</span>
+                    <span class="accent" data-ar="ما حولك" data-en="What's Around You">ما حولك</span>
+                </h1>
+
+                <p class="hero-subtitle"
+                   data-ar="الأنشطة التجارية والعروض المحلية، كلها في مكان واحد. شاهد أقوى الريلز والخصومات القريبة منك وتابع متاجرك المفضلة."
+                   data-en="Local businesses, real-time deals, and promotional reels—all in one place. Explore offers near you and follow your favorite shops.">
+                    الأنشطة التجارية والعروض المحلية، كلها في مكان واحد. شاهد أقوى الريلز والخصومات القريبة منك وتابع متاجرك المفضلة.
+                </p>
+
+                <div class="cta-group">
+                    <a href="coming-soon.html?from=app" class="btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        <span data-ar="افتح في تطبيق Hoona" data-en="Open in Hoona App">افتح في تطبيق Hoona</span>
+                    </a>
+
+                    <a href="#features" class="btn-secondary" data-ar="استكشف المزايا" data-en="Explore Features">
+                        استكشف المزايا
+                    </a>
+                </div>
+
+                <div class="store-badges">
+                    <a href="coming-soon.html?from=play" class="store-chip">
+                        <svg viewBox="0 0 24 24"><path d="M17.523 15.3414C17.0785 15.3414 16.7181 14.981 16.7181 14.5365C16.7181 14.092 17.0785 13.7316 17.523 13.7316C17.9675 13.7316 18.3279 14.092 18.3279 14.5365C18.3279 14.981 17.9675 15.3414 17.523 15.3414ZM6.47701 15.3414C6.03252 15.3414 5.67212 14.981 5.67212 14.5365C5.67212 14.092 6.03252 13.7316 6.47701 13.7316C6.9215 13.7316 7.2819 14.092 7.2819 14.5365C7.2819 14.981 6.9215 15.3414 6.47701 15.3414ZM17.8075 10.6426L19.6499 7.45147C19.7547 7.27006 19.6926 7.03813 19.5112 6.93334C19.3298 6.82855 19.0979 6.89068 18.9931 7.07209L17.1257 10.3065C15.5921 9.60705 13.8458 9.21655 12 9.21655C10.1542 9.21655 8.40791 9.60705 6.87429 10.3065L5.00691 7.07209C4.90212 6.89068 4.67019 6.82855 4.48878 6.93334C4.30737 7.03813 4.24524 7.27006 4.35003 7.45147L6.19248 10.6426C3.09544 12.3274 1.00865 15.4426 0.800049 19.0884H23.2C22.9914 15.4426 20.9046 12.3274 17.8075 10.6426Z"/></svg>
+                        <span data-ar="Google Play — قريباً" data-en="Google Play — Soon">Google Play — قريباً</span>
+                    </a>
+                    <a href="coming-soon.html?from=ios" class="store-chip">
+                        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                        <span data-ar="App Store — قريباً" data-en="App Store — Soon">App Store — قريباً</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3D Animated Phone Showcase with Actual Hoona Images -->
+            <div class="showcase">
+                <div class="phone-stage">
+                    <div class="phone-glow"></div>
+                    <div class="phone-frame" id="phone-frame" title="Click to switch screen">
+                        <div class="phone-screen">
+                            <div class="screen-slide active" data-screen="discover">
+                                <img src="assets/ios-1-discover.png" alt="Hoona Discover Reels">
+                            </div>
+                            <div class="screen-slide" data-screen="map">
+                                <img src="assets/ios-3-map.png" alt="Hoona Interactive Map">
+                            </div>
+                            <div class="screen-slide" data-screen="store">
+                                <img src="assets/ios-4-store.png" alt="Hoona Store Profile">
+                            </div>
+                            <div class="screen-slide" data-screen="login">
+                                <img src="assets/ios-2-login.png" alt="Hoona Login Screen">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-tabs" role="tablist">
+                    <button class="tab-btn active" type="button" data-target="discover" data-ar="العروض" data-en="Discover">العروض</button>
+                    <button class="tab-btn" type="button" data-target="map" data-ar="الخريطة" data-en="Map">الخريطة</button>
+                    <button class="tab-btn" type="button" data-target="store" data-ar="المتاجر" data-en="Stores">المتاجر</button>
+                    <button class="tab-btn" type="button" data-target="login" data-ar="الحساب" data-en="Account">الحساب</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <span style="color:#fff" data-ar="كل ما تحتاجه" data-en="Everything Local,">كل ما تحتاجه</span>
+                    <span data-ar="في مكان واحد" data-en="One Tap Away">في مكان واحد</span>
+                </h2>
+                <p class="section-sub"
+                   data-ar="صُمّم Hoona ليربطك بأفضل المحلات والعروض المحلية بأسرع وأوضح تجربة."
+                   data-en="Built to connect you directly with nearby shops, live discounts, and verified local businesses.">
+                    صُمّم Hoona ليربطك بأفضل المحلات والعروض المحلية بأسرع وأوضح تجربة.
+                </p>
+            </div>
+
+            <div class="bento-grid">
+                <article class="bento-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                    </div>
+                    <h3 data-ar="ريلز عروض قريبة منك" data-en="Nearby Promo Reels">ريلز عروض قريبة منك</h3>
+                    <p data-ar="تصفح أحدث الخصومات والمنتجات عبر فيديوهات سريعة وواضحة من المحلات المحيطة بك، ووفّر وقتك ومالك."
+                       data-en="Scroll crisp video promos and flash deals from shops right around you—save money without searching through clutter.">
+                        تصفح أحدث الخصومات والمنتجات عبر فيديوهات سريعة وواضحة من المحلات المحيطة بك، ووفّر وقتك ومالك.
+                    </p>
+                </article>
+
+                <article class="bento-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 data-ar="اختر موقعك بنفسك" data-en="Pin Any Location">اختر موقعك بنفسك</h3>
+                    <p data-ar="حدد مدينتك أو أي منطقة ترغب باستكشافها على الخريطة التفاعلية وشاهد العروض المتاحة فيها فوراً."
+                       data-en="Drop a pin on your town or any nearby city to instantly browse local deals and active storefronts.">
+                        حدد مدينتك أو أي منطقة ترغب باستكشافها على الخريطة التفاعلية وشاهد العروض المتاحة فيها فوراً.
+                    </p>
+                </article>
+
+                <article class="bento-card">
+                    <div class="icon-box">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                    <h3 data-ar="تابع متجرك المفضل" data-en="Follow Favorite Stores">تابع متجرك المفضل</h3>
+                    <p data-ar="متاجر موثّقة مع وصول مباشر لـ WhatsApp والاتصال والخرائط — كن أول من يعلم بكل عرض جديد."
+                       data-en="Follow verified shops with 1-tap WhatsApp, direct calls, and map directions so you never miss a new drop.">
+                        متاجر موثّقة مع وصول مباشر لـ WhatsApp والاتصال والخرائط — كن أول من يعلم بكل عرض جديد.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="merchant-banner">
+            <div class="merchant-copy">
+                <h3>
+                    <span style="color:#fff" data-ar="عندك متجر أو" data-en="Own a Local">عندك متجر أو</span>
+                    <span data-ar="نشاط تجاري؟" data-en="Business?">نشاط تجاري؟</span>
+                </h3>
+                <p data-ar="انضم إلى Hoona واعرض منتجاتك وعروضك لآلاف الزبائن في منطقتك مباشرة عبر الريلز والخريطة."
+                   data-en="Put your promotions in front of nearby customers actively looking for local deals and verified shops.">
+                    انضم إلى Hoona واعرض منتجاتك وعروضك لآلاف الزبائن في منطقتك مباشرة عبر الريلز والخريطة.
+                </p>
+            </div>
+            <a href="coming-soon.html?from=business" class="btn-primary" style="flex:0 0 auto;" data-ar="سجّل متجرك معنا" data-en="Partner With Hoona">
+                سجّل متجرك معنا
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrapper footer-inner">
+            <span>© 2026 Hoona. All rights reserved.</span>
+            <div class="footer-links">
+                <a href="coming-soon.html?from=app" data-ar="فتح التطبيق" data-en="Launch App">فتح التطبيق</a>
+                <a href="coming-soon.html?from=contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            // 1. Phone Screen Switcher + Auto-Cycle
+            const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+            const slides = Array.from(document.querySelectorAll('.screen-slide'));
+            const phoneFrame = document.getElementById('phone-frame');
+            let currentIdx = 0;
+            let autoCycle;
+
+            function showScreen(targetName) {
+                tabs.forEach(function (t, i) {
+                    const isActive = t.dataset.target === targetName;
+                    t.classList.toggle('active', isActive);
+                    if (isActive) currentIdx = i;
+                });
+                slides.forEach(function (s) {
+                    s.classList.toggle('active', s.dataset.screen === targetName);
+                });
+            }
+
+            function nextScreen() {
+                currentIdx = (currentIdx + 1) % tabs.length;
+                showScreen(tabs[currentIdx].dataset.target);
+            }
+
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    clearInterval(autoCycle);
+                    showScreen(tab.dataset.target);
+                });
+            });
+
+            if (phoneFrame) {
+                phoneFrame.addEventListener('click', function () {
+                    clearInterval(autoCycle);
+                    nextScreen();
+                });
+            }
+
+            autoCycle = setInterval(nextScreen, 4200);
+
+            // 2. Persistent AR / EN Language Toggle
+            const langBtn = document.getElementById('lang-toggle');
+            let currentLang = localStorage.getItem('hoona_lang') || 'ar';
+
+            function applyLang(lang) {
+                currentLang = lang;
+                localStorage.setItem('hoona_lang', lang);
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                document.title = lang === 'ar'
+                    ? 'Hoona — اكتشف ما حولك'
+                    : "Hoona — Discover What's Around You";
+                langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+                document.querySelectorAll('[data-ar][data-en]').forEach(function (el) {
+                    el.textContent = el.getAttribute('data-' + lang);
+                });
+            }
+
+            applyLang(currentLang);
+
+            langBtn.addEventListener('click', function () {
+                applyLang(currentLang === 'ar' ? 'en' : 'ar');
+            });
+        })();
+    </script>
 </body>
 </html>
