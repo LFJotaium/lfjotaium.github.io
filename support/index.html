@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090A0E" />
+  <title>Support — Hoona</title>
+  <meta name="description" content="Get help and support for the Hoona app — hyperlocal deals, account help, shop inquiries, and privacy requests." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090A0E;
+      --surface: #13151C;
+      --surface-2: #1B1E28;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #F7C600;
+      --gold-soft: rgba(247, 198, 0, 0.14);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 560px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(247, 198, 0, 0.13) 0%, rgba(247, 198, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 900;
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-name span { color: var(--gold); }
+
+    .top-actions { display: flex; gap: 8px; }
+
+    .pill {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .pill:hover { border-color: rgba(247, 198, 0, 0.45); }
+
+    .hero {
+      text-align: center;
+      padding: 12px 0 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(247, 198, 0, 0.35);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 6vw, 36px);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-box h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .contact-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #000;
+      font-weight: 900;
+      font-size: 14.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      margin: 26px 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after { content: '−'; }
+
+    details p {
+      margin: 10px 0 0;
+      color: #CBD5E1;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    details a { color: var(--gold); font-weight: 700; }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .link-card:hover { border-color: rgba(247, 198, 0, 0.45); }
+
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <div class="brand-mark">H</div>
+        <div class="brand-name">HOO<span>NA</span></div>
+      </a>
+      <div class="top-actions">
+        <button id="langBtn" class="pill" type="button">عربي</button>
+        <a id="homeLink" class="pill" href="/">Home</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge" id="badge">Hoona App Support</div>
+      <h1 id="title">How can we help you?</h1>
+      <p id="subtitle">Need help with your account, a local deal, a shop listing, or reporting content? Reach our team anytime — we typically respond within 24 hours.</p>
+    </section>
+
+    <section class="card">
+      <div class="contact-box">
+        <div>
+          <h2 id="contactHeading">Email Support</h2>
+          <p id="contactDesc">Direct support for Hoona iOS & Android users and local shop owners.</p>
+        </div>
+        <a class="cta" href="mailto:admin@hoona.app?subject=Hoona%20App%20Support">
+          <span id="contactBtn">admin@hoona.app</span>
+        </a>
+      </div>
+    </section>
+
+    <h3 class="section-title" id="faqHeading">Frequently Asked Questions</h3>
+
+    <details open>
+      <summary id="q1">How do I delete my Hoona account?</summary>
+      <p id="a1">Open the Hoona app, go to <strong>Profile → Delete Account</strong>, and confirm. You can also request account deletion at any time via our <a href="/delete-account">Account Deletion page</a>.</p>
+    </details>
+
+    <details>
+      <summary id="q2">How do I report an inaccurate promo or block a shop?</summary>
+      <p id="a2">Tap the <strong>menu (⋯)</strong> button on any promo or shop profile inside the app to report content or block a shop immediately. Blocked shops and their deals are hidden from your feed and followed shops.</p>
+    </details>
+
+    <details>
+      <summary id="q3">I'm a shop owner — how do I claim or update my store?</summary>
+      <p id="a3">Create or sign in to your Hoona account and submit your shop directly from your Profile, or email <a href="mailto:admin@hoona.app">admin@hoona.app</a> with your shop name to claim, update, or remove a listing.</p>
+    </details>
+
+    <details>
+      <summary id="q4">Sign in with Apple / Google isn't working — what should I do?</summary>
+      <p id="a4">Make sure you are running the latest version of Hoona and have a stable internet connection. If the issue persists, email <a href="mailto:admin@hoona.app">admin@hoona.app</a> with your device model and iOS/Android version.</p>
+    </details>
+
+    <div class="links-grid">
+      <a class="link-card" href="/privacy"><span id="lPrivacy">Privacy Policy</span><span>→</span></a>
+      <a class="link-card" href="/terms"><span id="lTerms">Terms of Service</span><span>→</span></a>
+      <a class="link-card" href="/delete-account"><span id="lDelete">Delete Account</span><span>→</span></a>
+    </div>
+
+    <footer class="footer">
+      © 2026 Hoona · <a href="mailto:admin@hoona.app" style="color: var(--gold); text-decoration: none;">admin@hoona.app</a>
+    </footer>
+  </div>
+
+  <script>
+    const COPY = {
+      en: {
+        dir: 'ltr',
+        langBtn: 'عربي',
+        home: 'Home',
+        badge: 'Hoona App Support',
+        title: 'How can we help you?',
+        subtitle: 'Need help with your account, a local deal, a shop listing, or reporting content? Reach our team anytime — we typically respond within 24 hours.',
+        contactHeading: 'Email Support',
+        contactDesc: 'Direct support for Hoona iOS & Android users and local shop owners.',
+        faqHeading: 'Frequently Asked Questions',
+        q1: 'How do I delete my Hoona account?',
+        a1: 'Open the Hoona app, go to <strong>Profile → Delete Account</strong>, and confirm. You can also request account deletion at any time via our <a href="/delete-account">Account Deletion page</a>.',
+        q2: 'How do I report an inaccurate promo or block a shop?',
+        a2: 'Tap the <strong>menu (⋯)</strong> button on any promo or shop profile inside the app to report content or block a shop immediately. Blocked shops and their deals are hidden from your feed and followed shops.',
+        q3: "I'm a shop owner — how do I claim or update my store?",
+        a3: 'Create or sign in to your Hoona account and submit your shop directly from your Profile, or email <a href="mailto:admin@hoona.app">admin@hoona.app</a> with your shop name to claim, update, or remove a listing.',
+        q4: "Sign in with Apple / Google isn't working — what should I do?",
+        a4: 'Make sure you are running the latest version of Hoona and have a stable internet connection. If the issue persists, email <a href="mailto:admin@hoona.app">admin@hoona.app</a> with your device model and iOS/Android version.',
+        lPrivacy: 'Privacy Policy',
+        lTerms: 'Terms of Service',
+        lDelete: 'Delete Account',
+      },
+      ar: {
+        dir: 'rtl',
+        langBtn: 'EN',
+        home: 'الرئيسية',
+        badge: 'دعم تطبيق هونا',
+        title: 'كيف يمكننا مساعدتك؟',
+        subtitle: 'هل تحتاج مساعدة في حسابك أو عرض محلي أو متجرك أو الإبلاغ عن محتوى؟ تواصل مع فريقنا في أي وقت وسنرد عليك خلال 24 ساعة.',
+        contactHeading: 'الدعم عبر البريد الإلكتروني',
+        contactDesc: 'دعم مباشر لمستخدمي تطبيق هونا على iOS و Android وأصحاب المتاجر المحلية.',
+        faqHeading: 'الأسئلة الشائعة',
+        q1: 'كيف أحذف حسابي في هونا؟',
+        a1: 'افتح تطبيق هونا، انتقل إلى <strong>الملف الشخصي ← حذف الحساب</strong> ثم أكّد الحذف. يمكنك أيضاً طلب حذف الحساب عبر <a href="/delete-account">صفحة حذف الحساب</a>.',
+        q2: 'كيف أبلغ عن عرض غير دقيق أو أحظر متجراً؟',
+        a2: 'اضغط على زر <strong>القائمة (⋯)</strong> في أي عرض أو صفحة متجر داخل التطبيق للإبلاغ عن المحتوى أو حظر المتجر فوراً. يتم إخفاء المتاجر المحظورة وعروضها تلقائياً من صفحتك وقائمة المتابعة.',
+        q3: 'أنا صاحب متجر — كيف أضيف متجري أو أعدّله؟',
+        a3: 'سجّل الدخول إلى حسابك في هونا وقدّم متجرك من الملف الشخصي، أو راسلنا على <a href="mailto:admin@hoona.app">admin@hoona.app</a> باسم متجرك للمطالبة به أو تعديله أو حذفه.',
+        q4: 'أواجه مشكلة في تسجيل الدخول عبر Apple أو Google، ماذا أفعل؟',
+        a4: 'تأكد من استخدام أحدث إصدار من تطبيق هونا ووجود اتصال مستقر بالإنترنت. إذا استمرت المشكلة راسلنا على <a href="mailto:admin@hoona.app">admin@hoona.app</a> مع ذكر نوع جهازك.',
+        lPrivacy: 'سياسة الخصوصية',
+        lTerms: 'شروط الاستخدام',
+        lDelete: 'حذف الحساب',
+      },
+    };
+
+    let lang = (navigator.language || 'en').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+
+    function render() {
+      const c = COPY[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = c.dir;
+      document.getElementById('langBtn').textContent = c.langBtn;
+      document.getElementById('homeLink').textContent = c.home;
+      document.getElementById('badge').textContent = c.badge;
+      document.getElementById('title').textContent = c.title;
+      document.getElementById('subtitle').textContent = c.subtitle;
+      document.getElementById('contactHeading').textContent = c.contactHeading;
+      document.getElementById('contactDesc').textContent = c.contactDesc;
+      document.getElementById('faqHeading').textContent = c.faqHeading;
+      document.getElementById('q1').textContent = c.q1;
+      document.getElementById('a1').innerHTML = c.a1;
+      document.getElementById('q2').textContent = c.q2;
+      document.getElementById('a2').innerHTML = c.a2;
+      document.getElementById('q3').textContent = c.q3;
+      document.getElementById('a3').innerHTML = c.a3;
+      document.getElementById('q4').textContent = c.q4;
+      document.getElementById('a4').innerHTML = c.a4;
+      document.getElementById('lPrivacy').textContent = c.lPrivacy;
+      document.getElementById('lTerms').textContent = c.lTerms;
+      document.getElementById('lDelete').textContent = c.lDelete;
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
