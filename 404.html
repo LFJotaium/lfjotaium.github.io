@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoona — Redirecting...</title>
-    <meta http-equiv="refresh" content="0; url=/coming-soon.html">
-    <style>
-        body { background: #000; color: #F7C600; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        a { color: #F7C600; }
-    </style>
-    <script>
-        if (window.location.pathname !== '/coming-soon.html') {
-            window.location.replace('/coming-soon.html');
-        }
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoona — Redirecting...</title>
+  <style>
+    body {
+      background: #090A0E;
+      color: #F7C600;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100dvh;
+      margin: 0;
+    }
+    a { color: #F7C600; text-decoration: none; font-weight: 700; }
+  </style>
+  <script>
+    (function () {
+      var path = window.location.pathname || '/';
+      var promoMatch = path.match(/^\/promo\/([0-9a-f-]{8,})\/?$/i);
+      if (promoMatch) {
+        window.location.replace('/promo/?id=' + encodeURIComponent(promoMatch[1]));
+        return;
+      }
+      window.location.replace('/');
+    })();
+  </script>
 </head>
 <body>
-    <a href="/coming-soon.html">Coming Soon — Hoona</a>
+  <a href="/">Hoona</a>
 </body>
 </html>
