@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account &amp; Data — Hoona</title>
+    <meta name="description" content="How to permanently delete your Hoona account and associated personal data.">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --card: #121212;
+            --gold: #F7C600;
+            --gold-dim: rgba(247, 198, 0, 0.14);
+            --gold-border: rgba(247, 198, 0, 0.28);
+            --text: #FFFFFF;
+            --muted: #A1A1AA;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+        header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--border);
+            flex-wrap: wrap; gap: 16px;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--text); text-decoration: none; font-weight: 800; font-size: 20px;
+        }
+        .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+        nav a:hover, nav a.active { color: var(--gold); }
+        .badge {
+            display: inline-block; padding: 4px 12px; border-radius: 999px;
+            background: var(--gold-dim); border: 1px solid var(--gold-border);
+            color: var(--gold); font-size: 12px; font-weight: 700; margin-bottom: 14px;
+        }
+        h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+        .lead { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+        section {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 18px; padding: 24px 26px; margin-bottom: 18px;
+        }
+        h2 { font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+        p, li { color: #E4E4E7; font-size: 15px; margin-bottom: 8px; }
+        ol, ul { padding-left: 22px; }
+        a { color: var(--gold); }
+        .cta {
+            display: inline-block; margin-top: 10px; padding: 12px 22px; border-radius: 12px;
+            background: var(--gold); color: #000; font-weight: 800; text-decoration: none; font-size: 14px;
+        }
+        footer {
+            margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+            color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a href="/" class="brand"><span class="brand-dot"></span>Hoona</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/delete-account" class="active">Delete Account</a>
+        </nav>
+    </header>
+
+    <span class="badge">DATA &amp; ACCOUNT DELETION</span>
+    <h1>Delete Your Hoona Account</h1>
+    <p class="lead">You can permanently delete your Hoona account and all associated personal data directly in the app or by contacting us.</p>
+
+    <section>
+        <h2>Option 1: Delete Immediately Inside the Hoona App (Recommended)</h2>
+        <ol>
+            <li>Open the <strong>Hoona</strong> app on iOS or Android and sign in to your account.</li>
+            <li>Go to the <strong>Profile</strong> tab.</li>
+            <li>Scroll down to <strong>Danger Zone</strong> and tap <strong>Delete Account</strong>.</li>
+            <li>Confirm the prompt (if you signed in with Apple, complete the quick Apple re-verification).</li>
+        </ol>
+        <p>Your account and personal data are deleted immediately.</p>
+    </section>
+
+    <section>
+        <h2>Option 2: Request Deletion by Email</h2>
+        <p>If you no longer have access to the app, send an email from the address associated with your Hoona account to <a href="mailto:admin@hoona.app?subject=Account%20Deletion%20Request">admin@hoona.app</a> with the subject <strong>"Account Deletion Request"</strong>. We will verify ownership and complete deletion within 7 business days.</p>
+        <a class="cta" href="mailto:admin@hoona.app?subject=Account%20Deletion%20Request">Email Deletion Request</a>
+    </section>
+
+    <section>
+        <h2>What Data Is Deleted</h2>
+        <ul>
+            <li>Your Firebase Authentication account and login credentials.</li>
+            <li>Your profile record (name, email, phone number, locale, device push tokens).</li>
+            <li>Your saved promotions, followed shops/cities, and blocked-shop lists.</li>
+        </ul>
+        <p>Anonymized crash diagnostics (Firebase Crashlytics) that cannot identify you are not linked to your personal account and expire automatically per Google's retention policy.</p>
+    </section>
+
+    <footer>
+        <span>&copy; 2026 Hoona. All rights reserved.</span>
+        <span><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></span>
+    </footer>
+</div>
+</body>
+</html>
